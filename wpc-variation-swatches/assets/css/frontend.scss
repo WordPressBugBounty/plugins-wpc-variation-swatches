@@ -12,6 +12,7 @@
   .wpcvs-term {
     display: inline-block;
     cursor: pointer;
+    touch-action: manipulation;
     text-align: center;
     margin: 3px 6px 3px 0;
     padding: 3px;

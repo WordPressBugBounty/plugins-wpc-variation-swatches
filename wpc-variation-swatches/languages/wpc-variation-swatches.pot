@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPC Variation Swatches for WooCommerce 4.5.0\n"
+"Project-Id-Version: WPC Variation Swatches for WooCommerce 4.5.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpc-variation-swatches\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-13T03:34:27+00:00\n"
+"POT-Creation-Date: 2026-12-11T03:25:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wpc-variation-swatches\n"
@@ -44,556 +44,556 @@ msgid "This product is currently out of stock and unavailable."
 msgstr ""
 
 #: templates/variable.php:53
-#: wpc-variation-swatches.php:1842
+#: wpc-variation-swatches.php:1956
 msgid "Clear"
 msgstr ""
 
-#: wpc-variation-swatches.php:229
-#: wpc-variation-swatches.php:411
-#: wpc-variation-swatches.php:437
+#: wpc-variation-swatches.php:342
+#: wpc-variation-swatches.php:524
+#: wpc-variation-swatches.php:550
 msgid "WPC Variation Swatches"
 msgstr ""
 
-#: wpc-variation-swatches.php:234
+#: wpc-variation-swatches.php:347
 msgid "Custom name"
 msgstr ""
 
-#: wpc-variation-swatches.php:355
-#: wpc-variation-swatches.php:829
-#: wpc-variation-swatches.php:835
+#: wpc-variation-swatches.php:468
+#: wpc-variation-swatches.php:942
+#: wpc-variation-swatches.php:948
 msgid "Add to cart"
 msgstr ""
 
-#: wpc-variation-swatches.php:356
-#: wpc-variation-swatches.php:840
-#: wpc-variation-swatches.php:846
+#: wpc-variation-swatches.php:469
+#: wpc-variation-swatches.php:953
+#: wpc-variation-swatches.php:959
 msgid "Select options"
 msgstr ""
 
-#: wpc-variation-swatches.php:357
-#: wpc-variation-swatches.php:851
-#: wpc-variation-swatches.php:857
+#: wpc-variation-swatches.php:470
+#: wpc-variation-swatches.php:964
+#: wpc-variation-swatches.php:970
 msgid "View cart"
 msgstr ""
 
 #. translators: term name
-#: wpc-variation-swatches.php:376
+#: wpc-variation-swatches.php:489
 #, php-format
 msgid "Edit color: %s"
 msgstr ""
 
 #. translators: term name
-#: wpc-variation-swatches.php:378
+#: wpc-variation-swatches.php:491
 #, php-format
 msgid "Edit image: %s"
 msgstr ""
 
-#: wpc-variation-swatches.php:379
+#: wpc-variation-swatches.php:492
 msgid "Choose an image"
 msgstr ""
 
-#: wpc-variation-swatches.php:380
+#: wpc-variation-swatches.php:493
 msgid "Use image"
 msgstr ""
 
-#: wpc-variation-swatches.php:381
+#: wpc-variation-swatches.php:494
 msgid "Saving..."
 msgstr ""
 
-#: wpc-variation-swatches.php:382
-#: wpc-variation-swatches.php:1736
+#: wpc-variation-swatches.php:495
+#: wpc-variation-swatches.php:1850
 msgid "Save"
 msgstr ""
 
-#: wpc-variation-swatches.php:383
+#: wpc-variation-swatches.php:496
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: wpc-variation-swatches.php:411
+#: wpc-variation-swatches.php:524
 msgid "Variation Swatches"
 msgstr ""
 
-#: wpc-variation-swatches.php:419
-#: wpc-variation-swatches.php:457
-#: wpc-variation-swatches.php:917
+#: wpc-variation-swatches.php:532
+#: wpc-variation-swatches.php:570
+#: wpc-variation-swatches.php:1030
 msgid "Settings"
 msgstr ""
 
-#: wpc-variation-swatches.php:422
-#: wpc-variation-swatches.php:461
-#: wpc-variation-swatches.php:825
+#: wpc-variation-swatches.php:535
+#: wpc-variation-swatches.php:574
+#: wpc-variation-swatches.php:938
 msgid "Localization"
 msgstr ""
 
-#: wpc-variation-swatches.php:439
+#: wpc-variation-swatches.php:552
 msgid "Premium"
 msgstr ""
 
-#: wpc-variation-swatches.php:443
+#: wpc-variation-swatches.php:556
 msgid "Beautiful color, image, radio and button swatches for your product attributes."
 msgstr ""
 
-#: wpc-variation-swatches.php:466
+#: wpc-variation-swatches.php:579
 msgid "Support"
 msgstr ""
 
-#: wpc-variation-swatches.php:471
+#: wpc-variation-swatches.php:584
 msgid "Essential Kit"
 msgstr ""
 
-#: wpc-variation-swatches.php:478
+#: wpc-variation-swatches.php:591
 msgid "Settings updated."
 msgstr ""
 
-#: wpc-variation-swatches.php:503
+#: wpc-variation-swatches.php:616
 msgid "General"
 msgstr ""
 
-#: wpc-variation-swatches.php:504
+#: wpc-variation-swatches.php:617
 msgid "General settings for swatches behavior and appearance."
 msgstr ""
 
-#: wpc-variation-swatches.php:507
+#: wpc-variation-swatches.php:620
 msgid "Button swatch by default"
 msgstr ""
 
-#: wpc-variation-swatches.php:510
-#: wpc-variation-swatches.php:521
-#: wpc-variation-swatches.php:567
-#: wpc-variation-swatches.php:577
-#: wpc-variation-swatches.php:587
-#: wpc-variation-swatches.php:613
-#: wpc-variation-swatches.php:686
-#: wpc-variation-swatches.php:720
-#: wpc-variation-swatches.php:976
+#: wpc-variation-swatches.php:623
+#: wpc-variation-swatches.php:634
+#: wpc-variation-swatches.php:680
+#: wpc-variation-swatches.php:690
+#: wpc-variation-swatches.php:700
+#: wpc-variation-swatches.php:726
+#: wpc-variation-swatches.php:799
+#: wpc-variation-swatches.php:833
+#: wpc-variation-swatches.php:1090
 msgid "Yes"
 msgstr ""
 
-#: wpc-variation-swatches.php:511
-#: wpc-variation-swatches.php:522
-#: wpc-variation-swatches.php:568
-#: wpc-variation-swatches.php:578
-#: wpc-variation-swatches.php:588
-#: wpc-variation-swatches.php:614
-#: wpc-variation-swatches.php:687
-#: wpc-variation-swatches.php:721
-#: wpc-variation-swatches.php:975
+#: wpc-variation-swatches.php:624
+#: wpc-variation-swatches.php:635
+#: wpc-variation-swatches.php:681
+#: wpc-variation-swatches.php:691
+#: wpc-variation-swatches.php:701
+#: wpc-variation-swatches.php:727
+#: wpc-variation-swatches.php:800
+#: wpc-variation-swatches.php:834
+#: wpc-variation-swatches.php:1089
 msgid "No"
 msgstr ""
 
-#: wpc-variation-swatches.php:513
+#: wpc-variation-swatches.php:626
 msgid "Turn the default type to button type."
 msgstr ""
 
-#: wpc-variation-swatches.php:518
+#: wpc-variation-swatches.php:631
 msgid "Enable second click to undo?"
 msgstr ""
 
-#: wpc-variation-swatches.php:524
+#: wpc-variation-swatches.php:637
 msgid "Enable/disable click again to undo the selection on current attribute."
 msgstr ""
 
-#: wpc-variation-swatches.php:529
+#: wpc-variation-swatches.php:642
 msgid "Tooltip library"
 msgstr ""
 
-#: wpc-variation-swatches.php:532
+#: wpc-variation-swatches.php:645
 msgid "Hint.css"
 msgstr ""
 
-#: wpc-variation-swatches.php:533
+#: wpc-variation-swatches.php:646
 msgid "Tippy.js"
 msgstr ""
 
-#: wpc-variation-swatches.php:534
+#: wpc-variation-swatches.php:647
 msgid "None (Disable)"
 msgstr ""
 
-#: wpc-variation-swatches.php:543
+#: wpc-variation-swatches.php:656
 msgid "Tooltip position"
 msgstr ""
 
-#: wpc-variation-swatches.php:546
+#: wpc-variation-swatches.php:659
 msgid "Top"
 msgstr ""
 
-#: wpc-variation-swatches.php:547
+#: wpc-variation-swatches.php:660
 msgid "Right"
 msgstr ""
 
-#: wpc-variation-swatches.php:548
+#: wpc-variation-swatches.php:661
 msgid "Bottom"
 msgstr ""
 
-#: wpc-variation-swatches.php:549
+#: wpc-variation-swatches.php:662
 msgid "Left"
 msgstr ""
 
-#: wpc-variation-swatches.php:551
+#: wpc-variation-swatches.php:664
 msgid "For Hint.css only."
 msgstr ""
 
-#: wpc-variation-swatches.php:555
+#: wpc-variation-swatches.php:668
 msgid "Style"
 msgstr ""
 
-#: wpc-variation-swatches.php:558
+#: wpc-variation-swatches.php:671
 msgid "Square"
 msgstr ""
 
-#: wpc-variation-swatches.php:559
+#: wpc-variation-swatches.php:672
 msgid "Rounded"
 msgstr ""
 
-#: wpc-variation-swatches.php:564
-#: wpc-variation-swatches.php:981
+#: wpc-variation-swatches.php:677
+#: wpc-variation-swatches.php:1095
 msgid "Term groups"
 msgstr ""
 
-#: wpc-variation-swatches.php:570
+#: wpc-variation-swatches.php:683
 msgid "Enable/disable using group for attribute terms."
 msgstr ""
 
-#: wpc-variation-swatches.php:574
+#: wpc-variation-swatches.php:687
 msgid "Select default attributes"
 msgstr ""
 
-#: wpc-variation-swatches.php:580
+#: wpc-variation-swatches.php:693
 msgid "Select default attributes automatically if they were not set."
 msgstr ""
 
-#: wpc-variation-swatches.php:584
+#: wpc-variation-swatches.php:697
 msgid "Swatches for non-variable products"
 msgstr ""
 
-#: wpc-variation-swatches.php:590
+#: wpc-variation-swatches.php:703
 msgid "Display visible attributes as swatches for non-variable products."
 msgstr ""
 
-#: wpc-variation-swatches.php:596
+#: wpc-variation-swatches.php:709
 msgid "Single Product"
 msgstr ""
 
-#: wpc-variation-swatches.php:597
+#: wpc-variation-swatches.php:710
 msgid "Settings for swatches on the single product page."
 msgstr ""
 
-#: wpc-variation-swatches.php:600
+#: wpc-variation-swatches.php:713
 msgid "Layout"
 msgstr ""
 
-#: wpc-variation-swatches.php:603
+#: wpc-variation-swatches.php:716
 msgid "Table (default)"
 msgstr ""
 
-#: wpc-variation-swatches.php:604
+#: wpc-variation-swatches.php:717
 msgid "Stacked"
 msgstr ""
 
-#: wpc-variation-swatches.php:606
+#: wpc-variation-swatches.php:719
 msgid "Choose the layout for swatches on the single product page."
 msgstr ""
 
-#: wpc-variation-swatches.php:610
+#: wpc-variation-swatches.php:723
 msgid "Change URL"
 msgstr ""
 
-#: wpc-variation-swatches.php:616
+#: wpc-variation-swatches.php:729
 msgid "Change the URL on address bar when choosing attribute term."
 msgstr ""
 
-#: wpc-variation-swatches.php:620
+#: wpc-variation-swatches.php:733
 msgid "Replacement"
 msgstr ""
 
-#: wpc-variation-swatches.php:623
-#: wpc-variation-swatches.php:683
+#: wpc-variation-swatches.php:736
+#: wpc-variation-swatches.php:796
 msgid "Enable"
 msgstr ""
 
-#: wpc-variation-swatches.php:624
+#: wpc-variation-swatches.php:737
 msgid "Disable"
 msgstr ""
 
-#: wpc-variation-swatches.php:626
+#: wpc-variation-swatches.php:739
 msgid "Enable it to replace the product name/price/description when choosing variations."
 msgstr ""
 
-#: wpc-variation-swatches.php:630
-#: wpc-variation-swatches.php:727
+#: wpc-variation-swatches.php:743
+#: wpc-variation-swatches.php:840
 msgid "Selector"
 msgstr ""
 
 #. translators: selector
-#: wpc-variation-swatches.php:634
-#: wpc-variation-swatches.php:731
+#: wpc-variation-swatches.php:747
+#: wpc-variation-swatches.php:844
 #, php-format
 msgid "Product wrapper selector. Default: %s"
 msgstr ""
 
 #. translators: selector
-#: wpc-variation-swatches.php:644
-#: wpc-variation-swatches.php:761
+#: wpc-variation-swatches.php:757
+#: wpc-variation-swatches.php:874
 #, php-format
 msgid "Product name selector. Default: %s"
 msgstr ""
 
 #. translators: selector
-#: wpc-variation-swatches.php:654
-#: wpc-variation-swatches.php:771
+#: wpc-variation-swatches.php:767
+#: wpc-variation-swatches.php:884
 #, php-format
 msgid "Product price selector. Default: %s"
 msgstr ""
 
 #. translators: selector
-#: wpc-variation-swatches.php:664
+#: wpc-variation-swatches.php:777
 #, php-format
 msgid "Product short description selector. Default: %s"
 msgstr ""
 
-#: wpc-variation-swatches.php:679
+#: wpc-variation-swatches.php:792
 msgid "Product Archive"
 msgstr ""
 
-#: wpc-variation-swatches.php:680
+#: wpc-variation-swatches.php:793
 msgid "Settings for swatches on product archive pages."
 msgstr ""
 
-#: wpc-variation-swatches.php:689
+#: wpc-variation-swatches.php:802
 msgid "Enable swatches for product archive page."
 msgstr ""
 
-#: wpc-variation-swatches.php:693
+#: wpc-variation-swatches.php:806
 msgid "Position"
 msgstr ""
 
-#: wpc-variation-swatches.php:696
+#: wpc-variation-swatches.php:809
 msgid "Before add to cart button"
 msgstr ""
 
-#: wpc-variation-swatches.php:697
+#: wpc-variation-swatches.php:810
 msgid "After add to cart button"
 msgstr ""
 
-#: wpc-variation-swatches.php:698
+#: wpc-variation-swatches.php:811
 msgid "None"
 msgstr ""
 
 #. translators: shortcode
-#: wpc-variation-swatches.php:700
+#: wpc-variation-swatches.php:813
 #, php-format
 msgid "Swatches position on product archive page. You also can use the shortcode: %s"
 msgstr ""
 
-#: wpc-variation-swatches.php:705
+#: wpc-variation-swatches.php:818
 msgid "Limit"
 msgstr ""
 
-#: wpc-variation-swatches.php:712
+#: wpc-variation-swatches.php:825
 msgid "Maximum terms of each attribute will be shown on product archive page."
 msgstr ""
 
-#: wpc-variation-swatches.php:717
+#: wpc-variation-swatches.php:830
 msgid "Change link"
 msgstr ""
 
-#: wpc-variation-swatches.php:723
+#: wpc-variation-swatches.php:836
 msgid "Change the product link when choosing attribute term."
 msgstr ""
 
 #. translators: selector
-#: wpc-variation-swatches.php:741
+#: wpc-variation-swatches.php:854
 #, php-format
 msgid "Product link selector. Default: %s"
 msgstr ""
 
 #. translators: selector
-#: wpc-variation-swatches.php:751
+#: wpc-variation-swatches.php:864
 #, php-format
 msgid "Product image selector. Default: %s"
 msgstr ""
 
 #. translators: selector
-#: wpc-variation-swatches.php:781
+#: wpc-variation-swatches.php:894
 #, php-format
 msgid "Add to cart button selector. Default: %s"
 msgstr ""
 
 #. translators: selector
-#: wpc-variation-swatches.php:791
+#: wpc-variation-swatches.php:904
 #, php-format
 msgid "Add to cart button text selector. Default: %s"
 msgstr ""
 
-#: wpc-variation-swatches.php:807
-#: wpc-variation-swatches.php:889
+#: wpc-variation-swatches.php:920
+#: wpc-variation-swatches.php:1002
 msgid "Save Changes"
 msgstr ""
 
-#: wpc-variation-swatches.php:817
-#: wpc-variation-swatches.php:899
+#: wpc-variation-swatches.php:930
+#: wpc-variation-swatches.php:1012
 msgid "Import / Export"
 msgstr ""
 
-#: wpc-variation-swatches.php:826
+#: wpc-variation-swatches.php:939
 msgid "Leave blank to use the default text and its equivalent translation in multiple languages."
 msgstr ""
 
-#: wpc-variation-swatches.php:862
+#: wpc-variation-swatches.php:975
 msgid "More"
 msgstr ""
 
 #. translators: count
-#: wpc-variation-swatches.php:869
-#: wpc-variation-swatches.php:1319
-#: wpc-variation-swatches.php:1354
+#: wpc-variation-swatches.php:982
+#: wpc-variation-swatches.php:1433
+#: wpc-variation-swatches.php:1468
 #, php-format
 msgid "+%d More"
 msgstr ""
 
-#: wpc-variation-swatches.php:874
+#: wpc-variation-swatches.php:987
 msgid "Option none"
 msgstr ""
 
 #. translators: attribute name
-#: wpc-variation-swatches.php:881
-#: wpc-variation-swatches.php:1835
+#: wpc-variation-swatches.php:994
+#: wpc-variation-swatches.php:1949
 #, php-format
 msgid "Choose %s"
 msgstr ""
 
-#: wpc-variation-swatches.php:933
+#: wpc-variation-swatches.php:1046
 msgid "Community support"
 msgstr ""
 
-#: wpc-variation-swatches.php:948
+#: wpc-variation-swatches.php:1061
 msgid "Select"
 msgstr ""
 
-#: wpc-variation-swatches.php:949
-#: wpc-variation-swatches.php:1056
+#: wpc-variation-swatches.php:1062
+#: wpc-variation-swatches.php:1170
 msgid "Button"
 msgstr ""
 
-#: wpc-variation-swatches.php:950
-#: wpc-variation-swatches.php:1062
+#: wpc-variation-swatches.php:1063
+#: wpc-variation-swatches.php:1176
 msgid "Color"
 msgstr ""
 
-#: wpc-variation-swatches.php:951
-#: wpc-variation-swatches.php:1076
+#: wpc-variation-swatches.php:1064
+#: wpc-variation-swatches.php:1190
 msgid "Image"
 msgstr ""
 
-#: wpc-variation-swatches.php:952
+#: wpc-variation-swatches.php:1065
 msgid "Radio"
 msgstr ""
 
-#: wpc-variation-swatches.php:972
+#: wpc-variation-swatches.php:1086
 msgid "Show label"
 msgstr ""
 
-#: wpc-variation-swatches.php:978
+#: wpc-variation-swatches.php:1092
 msgid "When using color/image type, do you want to show the term label together with swatches?"
 msgstr ""
 
-#: wpc-variation-swatches.php:992
+#: wpc-variation-swatches.php:1106
 msgid "Fill in group labels then press Enter or select from the dropdown."
 msgstr ""
 
-#: wpc-variation-swatches.php:1034
-#: wpc-variation-swatches.php:1642
+#: wpc-variation-swatches.php:1148
+#: wpc-variation-swatches.php:1756
 msgid "Group"
 msgstr ""
 
-#: wpc-variation-swatches.php:1038
+#: wpc-variation-swatches.php:1152
 msgid "Select a group"
 msgstr ""
 
 #. translators: attribute
-#: wpc-variation-swatches.php:1046
+#: wpc-variation-swatches.php:1160
 #, php-format
 msgid "Please add a group for attribute %s first, then you can select it here."
 msgstr ""
 
-#: wpc-variation-swatches.php:1057
-#: wpc-variation-swatches.php:1063
-#: wpc-variation-swatches.php:1091
-#: wpc-variation-swatches.php:1097
-#: wpc-variation-swatches.php:1644
+#: wpc-variation-swatches.php:1171
+#: wpc-variation-swatches.php:1177
+#: wpc-variation-swatches.php:1205
+#: wpc-variation-swatches.php:1211
+#: wpc-variation-swatches.php:1758
 msgid "Tooltip"
 msgstr ""
 
-#: wpc-variation-swatches.php:1083
-#: wpc-variation-swatches.php:1728
+#: wpc-variation-swatches.php:1197
+#: wpc-variation-swatches.php:1842
 msgid "Choose image"
 msgstr ""
 
-#: wpc-variation-swatches.php:1086
-#: wpc-variation-swatches.php:1729
+#: wpc-variation-swatches.php:1200
+#: wpc-variation-swatches.php:1843
 msgid "Remove image"
 msgstr ""
 
-#: wpc-variation-swatches.php:1096
+#: wpc-variation-swatches.php:1210
 msgid "Label"
 msgstr ""
 
-#: wpc-variation-swatches.php:1643
+#: wpc-variation-swatches.php:1757
 msgid "Value"
 msgstr ""
 
-#: wpc-variation-swatches.php:1671
+#: wpc-variation-swatches.php:1785
 msgid "Click to edit"
 msgstr ""
 
-#: wpc-variation-swatches.php:1716
+#: wpc-variation-swatches.php:1830
 msgid "Close"
 msgstr ""
 
-#: wpc-variation-swatches.php:1735
+#: wpc-variation-swatches.php:1849
 msgid "Cancel"
 msgstr ""
 
-#: wpc-variation-swatches.php:1750
+#: wpc-variation-swatches.php:1864
 msgid "Invalid term."
 msgstr ""
 
-#: wpc-variation-swatches.php:1754
+#: wpc-variation-swatches.php:1868
 msgid "You are not allowed to edit this term."
 msgstr ""
 
-#: wpc-variation-swatches.php:1766
+#: wpc-variation-swatches.php:1880
 msgid "Invalid color."
 msgstr ""
 
-#: wpc-variation-swatches.php:1775
+#: wpc-variation-swatches.php:1889
 msgid "Invalid image."
 msgstr ""
 
-#: wpc-variation-swatches.php:1781
+#: wpc-variation-swatches.php:1895
 msgid "This attribute type is not editable."
 msgstr ""
 
-#: wpc-variation-swatches.php:1875
+#: wpc-variation-swatches.php:1989
 msgid "Above terms container"
 msgstr ""
 
-#: wpc-variation-swatches.php:1876
+#: wpc-variation-swatches.php:1990
 msgid "Below terms container"
 msgstr ""
 
-#: wpc-variation-swatches.php:1877
+#: wpc-variation-swatches.php:1991
 msgid "Before terms container"
 msgstr ""
 
-#: wpc-variation-swatches.php:1878
+#: wpc-variation-swatches.php:1992
 msgid "After terms container"
 msgstr ""
 
-#: wpc-variation-swatches.php:1879
+#: wpc-variation-swatches.php:1993
 msgid "Before term"
 msgstr ""
 
-#: wpc-variation-swatches.php:1880
+#: wpc-variation-swatches.php:1994
 msgid "After term"
 msgstr ""

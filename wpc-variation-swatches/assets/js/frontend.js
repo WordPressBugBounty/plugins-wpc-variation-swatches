@@ -7,6 +7,126 @@ window.wpcvs = {};
 
     $.extend(wpcvs, {
         Swatches: {
+            touchMode: false,
+            tooltipEventsBound: false,
+            isNoHover: function () {
+                if (window.matchMedia) {
+                    return window.matchMedia('(hover: none)').matches;
+                }
+
+                return ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+            },
+            useClickTrigger: function () {
+                return this.touchMode || this.isNoHover();
+            },
+            getTooltipProps: function () {
+                var clickTrigger = this.useClickTrigger();
+
+                return {
+                    allowHTML: true,
+                    interactive: !clickTrigger,
+                    trigger: clickTrigger ? 'click' : 'mouseenter focus',
+                    hideOnClick: true,
+                    aria: {
+                        content: 'describedby',
+                        expanded: false,
+                    },
+                    onShow: function (instance) {
+                        if (instance.reference._wpcvsDeselecting) {
+                            return false;
+                        }
+
+                        if (instance.props.trigger === 'click' &&
+                            instance.reference.classList.contains('wpcvs-disabled')) {
+                            return false;
+                        }
+                    },
+                };
+            },
+            syncTooltips: function () {
+                var props = this.getTooltipProps();
+
+                $('.wpcvs-tippy-tooltip').each(function () {
+                    if (this._tippy &&
+                        (this._tippy.props.trigger !== props.trigger ||
+                            this._tippy.props.interactive !== props.interactive)) {
+                        this._tippy.setProps({
+                            trigger: props.trigger,
+                            interactive: props.interactive,
+                        });
+                    }
+                });
+            },
+            bindTooltipEvents: function () {
+                if (this.tooltipEventsBound) {
+                    return;
+                }
+
+                this.tooltipEventsBound = true;
+                var self = this;
+                var lastMouseMove = 0;
+
+                // Switch to click trigger before synthetic mouseenter fires on hybrid touch devices
+                document.addEventListener('touchstart', function () {
+                    if (!self.touchMode) {
+                        self.touchMode = true;
+                        self.syncTooltips();
+                    }
+                }, {capture: true, passive: true});
+
+                // Restore hover trigger when real mouse movement is detected on hover-capable devices
+                document.addEventListener('mousemove', function () {
+                    if (!self.touchMode || self.isNoHover()) {
+                        return;
+                    }
+
+                    var now = window.performance && window.performance.now ?
+                        window.performance.now() :
+                        Date.now();
+
+                    if (now - lastMouseMove < 20) {
+                        self.touchMode = false;
+                        self.syncTooltips();
+                    }
+
+                    lastMouseMove = now;
+                }, {passive: true});
+
+                if (window.matchMedia) {
+                    var mql = window.matchMedia('(hover: none)');
+                    var onHoverChange = function () {
+                        if (!mql.matches) {
+                            self.touchMode = false;
+                        }
+
+                        self.syncTooltips();
+                    };
+
+                    if (mql.addEventListener) {
+                        mql.addEventListener('change', onHoverChange);
+                    } else if (mql.addListener) {
+                        mql.addListener(onHoverChange);
+                    }
+                }
+            },
+            initTooltips: function () {
+                if (wpcvs_vars.tooltip_library !== 'tippy' ||
+                    typeof tippy !== 'function') {
+                    return;
+                }
+
+                this.bindTooltipEvents();
+
+                var targets = $('.wpcvs-tippy-tooltip').filter(function () {
+                    return !this._tippy;
+                }).get();
+
+                if (targets.length) {
+                    tippy(targets, this.getTooltipProps());
+                }
+
+                this.syncTooltips();
+            },
             init: function () {
                 var $term = $('.wpcvs-term');
 
@@ -72,6 +192,14 @@ window.wpcvs = {};
                     } else {
                         if (wpcvs_vars.second_click === 'yes') {
                             // second click
+                            if ($this[0]) {
+                                $this[0]._wpcvsDeselecting = true;
+
+                                setTimeout(function () {
+                                    $this[0]._wpcvsDeselecting = false;
+                                }, 0);
+                            }
+
                             $select.val('').trigger('change');
 
                             $this.closest('.wpcvs-terms').find('.wpcvs-selected').removeClass('wpcvs-selected').find('input[type="radio"]').prop('checked', false);
@@ -88,11 +216,7 @@ window.wpcvs = {};
                 });
 
                 // tooltip
-                if (wpcvs_vars.tooltip_library === 'tippy') {
-                    tippy('.wpcvs-tippy-tooltip', {
-                        allowHTML: true, interactive: true,
-                    });
-                }
+                this.initTooltips();
 
                 $term.closest('.variations_form').addClass('wpcvs-form-initialized');
                 $term.closest('.variations').addClass('wpcvs-initialized');

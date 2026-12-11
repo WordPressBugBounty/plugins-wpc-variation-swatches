@@ -8,17 +8,17 @@ Author URI: https://wpclever.net
 Text Domain: wpc-variation-swatches
 Domain Path: /languages/
 Requires Plugins: woocommerce
-Version: 4.5.0
+Version: 4.5.1
 Requires at least: 5.9
 WC requires at least: 3.0
-WC tested up to: 11.2
+WC tested up to: 11.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
 
 defined( 'ABSPATH' ) || exit;
 
-! defined( 'WPCVS_VERSION' ) && define( 'WPCVS_VERSION', '4.5.0' );
+! defined( 'WPCVS_VERSION' ) && define( 'WPCVS_VERSION', '4.5.1' );
 ! defined( 'WPCVS_LITE' ) && define( 'WPCVS_LITE', __FILE__ );
 ! defined( 'WPCVS_FILE' ) && define( 'WPCVS_FILE', __FILE__ );
 ! defined( 'WPCVS_URI' ) && define( 'WPCVS_URI', plugin_dir_url( __FILE__ ) );
@@ -198,21 +198,134 @@ if ( ! function_exists( 'wpcvs_init' ) ) {
                     return ob_get_clean();
                 }
 
+                /**
+                 * Validate and normalize a submitted quantity according to WooCommerce stock amount rules.
+                 *
+                 * @param mixed $raw Raw quantity value.
+                 *
+                 * @return int|float
+                 */
+                private function parse_quantity( $raw ) {
+                    if ( ! is_scalar( $raw ) || '' === trim( (string) $raw ) ) {
+                        return 0;
+                    }
+
+                    $raw_str = trim( (string) $raw );
+
+                    if ( ! is_numeric( $raw_str ) || ! is_finite( (float) $raw_str ) ) {
+                        return 0;
+                    }
+
+                    $raw_float = (float) $raw_str;
+
+                    if ( $raw_float <= 0 ) {
+                        return 0;
+                    }
+
+                    $clean = wc_stock_amount( $raw_float );
+
+                    if ( ! is_numeric( $clean ) || ! is_finite( (float) $clean ) || (float) $clean <= 0 || (float) $clean !== $raw_float ) {
+                        return 0;
+                    }
+
+                    return $clean;
+                }
+
+                /**
+                 * Keep only variation attributes defined by the given variable product.
+                 *
+                 * @param WC_Product $product Parent variable product.
+                 * @param mixed      $raw     Unslashed request attributes.
+                 *
+                 * @return array
+                 */
+                private function filter_variation_attributes( $product, $raw ) {
+                    $result = [];
+
+                    if ( ! $product || ! $product->is_type( 'variable' ) || ! is_array( $raw ) ) {
+                        return $result;
+                    }
+
+                    foreach ( $product->get_attributes() as $attribute ) {
+                        if ( ! $attribute->get_variation() ) {
+                            continue;
+                        }
+
+                        $name = $attribute->get_name();
+                        $key  = 'attribute_' . sanitize_title( $name );
+
+                        if ( ! isset( $raw[ $key ] ) || ! is_scalar( $raw[ $key ] ) ) {
+                            continue;
+                        }
+
+                        $value = (string) $raw[ $key ];
+
+                        if ( '' === $value ) {
+                            $result[ $key ] = '';
+                            continue;
+                        }
+
+                        if ( $attribute->is_taxonomy() ) {
+                            $allowed = wc_get_product_terms( $product->get_id(), $name, [ 'fields' => 'slugs' ] );
+                            $needle  = sanitize_title( $value );
+
+                            foreach ( (array) $allowed as $slug ) {
+                                if ( $slug === $needle || rawurldecode( $slug ) === rawurldecode( $needle ) ) {
+                                    $result[ $key ] = $slug;
+                                    break;
+                                }
+                            }
+                        } else {
+                            foreach ( $attribute->get_options() as $option ) {
+                                if ( is_scalar( $option ) && ( (string) $option === $value || trim( (string) $option ) === trim( $value ) ) ) {
+                                    $result[ $key ] = sanitize_text_field( (string) $option );
+                                    break;
+                                }
+                            }
+                        }
+                    }
+
+                    return $result;
+                }
+
                 function ajax_add_to_cart() {
                     if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['nonce'] ) ), 'wpcvs-security' ) ) {
                         die( 'Permissions check failed!' );
                     }
 
-                    $product_id   = (int) sanitize_text_field( wp_unslash( $_POST['product_id'] ?? '' ) );
-                    $variation_id = (int) sanitize_text_field( wp_unslash( $_POST['variation_id'] ?? '' ) );
-                    $quantity     = (float) sanitize_text_field( wp_unslash( $_POST['quantity'] ?? '' ) );
-                    $variation    = (array) json_decode( sanitize_text_field( wp_unslash( $_POST['attributes'] ?? '' ) ) );
+                    $product_id   = absint( wp_unslash( $_POST['product_id'] ?? 0 ) );
+                    $variation_id = absint( wp_unslash( $_POST['variation_id'] ?? 0 ) );
 
-                    if ( $product_id && $variation_id ) {
-                        $item_key = WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $variation );
+                    if ( ! isset( $_POST['quantity'] ) ) {
+                        $quantity = wc_stock_amount( 1 );
+                    } elseif ( ! is_scalar( $_POST['quantity'] ) ) {
+                        $quantity = 0;
+                    } else {
+                        $raw_quantity = sanitize_text_field( wp_unslash( $_POST['quantity'] ) );
+                        $quantity     = '' === $raw_quantity ? wc_stock_amount( 1 ) : $this->parse_quantity( $raw_quantity );
+                    }
 
-                        if ( ! empty( $item_key ) ) {
-                            WC_AJAX::get_refreshed_fragments();
+                    if ( $product_id && $variation_id && $quantity > 0 ) {
+                        $variation_product = wc_get_product( $variation_id );
+                        $parent_product    = wc_get_product( $product_id );
+
+                        if ( $variation_product instanceof WC_Product_Variation && $parent_product && $parent_product->is_type( 'variable' ) && $variation_product->get_parent_id() === $product_id && 'publish' === get_post_status( $product_id ) && 'publish' === get_post_status( $variation_id ) ) {
+                            $raw_attrs = isset( $_POST['attributes'] ) && is_scalar( $_POST['attributes'] ) ? json_decode( (string) wp_unslash( $_POST['attributes'] ), true ) : []; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Filtered strictly against product attributes below.
+                            $variation = $this->filter_variation_attributes( $parent_product, $raw_attrs );
+
+                            if ( empty( $variation ) ) {
+                                $variation = $variation_product->get_variation_attributes();
+                            }
+
+                            $passed_validation = apply_filters( 'woocommerce_add_to_cart_validation', true, $product_id, $quantity, $variation_id, $variation );
+
+                            if ( $passed_validation ) {
+                                $item_key = WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $variation );
+
+                                if ( ! empty( $item_key ) ) {
+                                    WC_AJAX::get_refreshed_fragments();
+                                }
+                            }
                         }
                     }
 
@@ -956,13 +1069,14 @@ if ( ! function_exists( 'wpcvs_init' ) ) {
                 }
 
                 function add_attribute_fields() {
-                    if ( ! empty( $_GET['edit'] ) ) {
-                        $id         = absint( sanitize_text_field( wp_unslash( $_GET['edit'] ?? '' ) ) );
+                    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only attribute ID from WooCommerce admin edit screen URL; WooCommerce does not include a nonce in this link.
+                    $id = isset( $_GET['edit'] ) && is_scalar( $_GET['edit'] ) ? absint( wp_unslash( $_GET['edit'] ) ) : 0;
+
+                    if ( $id ) {
                         $wrap_start = '<tr class="form-field wpcvs-form-field"><th><label>';
                         $wrap_mid   = '</label></th><td>';
                         $wrap_end   = '</td></tr>';
                     } else {
-                        $id         = 0;
                         $wrap_start = '<div class="form-field wpcvs-form-field"><label>';
                         $wrap_mid   = '</label>';
                         $wrap_end   = '</div>';
@@ -1821,9 +1935,9 @@ if ( ! function_exists( 'wpcvs_init' ) ) {
                                 </div>
                                 <div class="select value">
                                     <?php
-                                    $attr     = 'attribute_' . sanitize_title( $attribute_name );
-                                    // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- $attr key is built from sanitize_title(); value is sanitized via wp_unslash() + sanitize_text_field()
-                                    $attr_raw = isset( $_REQUEST[ $attr ] ) ? sanitize_text_field( urldecode( wp_unslash( $_REQUEST[ $attr ] ) ) ) : '';
+                                    $attr = 'attribute_' . sanitize_title( $attribute_name );
+                                    // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Public URL query parameter used only to pre-select variation dropdown on archive; urldecode() runs before sanitize_text_field() to preserve percent-encoded UTF-8 slugs.
+                                    $attr_raw = isset( $_REQUEST[ $attr ] ) && is_scalar( $_REQUEST[ $attr ] ) ? sanitize_text_field( urldecode( (string) wp_unslash( $_REQUEST[ $attr ] ) ) ) : '';
                                     $selected = ! empty( $attr_raw ) ? $attr_raw : $product->get_variation_default_attribute( $attribute_name );
                                     wc_dropdown_variation_attribute_options( apply_filters( 'wpcvs_dropdown_variation_attribute_options_args', [
                                             'options'          => $options,
