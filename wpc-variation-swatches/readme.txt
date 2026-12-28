@@ -3,9 +3,9 @@ Contributors: wpclever
 Donate link: https://wpclever.net
 Tags: woocommerce, wpc, variations, swatches, variation
 Tested up to: 7.2
-Stable tag: 4.5.1
+Stable tag: 4.5.2
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 WPC Variation Swatches is a beautiful color, image, radio and buttons variation swatches for WooCommerce product attributes.
 
@@ -76,6 +76,9 @@ Note: Except for 2 default attributes by WooCommerce (size & color), all other c
 4. Go to WP-admin > Products > Attributes to configure for attributes and terms
 
 == Changelog ==
+
+= 4.5.2 =
+* Updated: Compatible with WP 7.2 & Woo 11.4
 
 = 4.5.1 =
 * Fixed: First tap on swatch only showed Tippy.js tooltip without selecting variation on touch devices
